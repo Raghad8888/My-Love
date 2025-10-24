@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Princess Leena</title>
+<style>
+body {
+  margin: 0;
+  font-family: "Tajawal", sans-serif;
+  background: linear-gradient(180deg, #fbe7dd 0%, #f5d3c2 100%);
+  overflow: hidden;
+  height: 100vh;
+  position: relative;
+}
+
+/* العنوان */
+#mainTitle {
+  position: fixed;
+  top: 40px;
+  width: 100%;
+  text-align: center;
+  font-size: 2.8em;
+  color: #a05f6f;
+  text-shadow: 0 0 10px rgba(160,95,111,0.2);
+  z-index: 20;
+  opacity: 0;
+  animation: showTitle 2s forwards;
+}
+@keyframes showTitle { to { opacity: 1; } }
+
+/* الرموز */
+.symbols {
+  position: absolute;
+  font-size: 30px;
+  opacity: 0.8;
+  animation: floatSlow 6s ease-in-out infinite alternate;
+}
+.symbol1 { top: 35%; left: 15%; }
+.symbol2 { top: 50%; left: 70%; animation-delay: 1s; }
+.symbol3 { top: 40%; left: 45%; animation-delay: 2s; }
+.symbol4 { top: 60%; left: 30%; animation-delay: 0.5s; }
+.symbol5 { top: 55%; left: 80%; animation-delay: 1.5s; }
+.symbol6 { top: 35%; left: 60%; animation-delay: 2.5s; }
+
+@keyframes floatSlow {
+  0% { transform: translate(0,0) rotate(0deg); }
+  25% { transform: translate(5px, -10px) rotate(3deg); }
+  50% { transform: translate(-5px, -5px) rotate(-3deg); }
+  75% { transform: translate(5px, 5px) rotate(2deg); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
+
+/* الأسطوانة */
+.record {
+  position: fixed;
+  right: 80px;
+  bottom: 150px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #222 0%, #111 70%, #000 100%);
+  box-shadow: 0 0 15px rgba(255,255,255,0.3), 0 4px 15px rgba(0,0,0,0.3);
+  animation: spin 14s linear infinite;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.record::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, #d4a6b6 0%, #a05f6f 100%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: inset 0 0 8px rgba(255,255,255,0.3);
+}
+@keyframes spin { from {transform: rotate(0deg);} to {transform: rotate(360deg);} }
+
+/* ذراع الأسطوانة */
+.arm {
+  position: fixed;
+  right: 80px;
+  bottom: 150px;
+  width: 120px;
+  height: 8px;
+  background: #ccc;
+  border-radius: 4px;
+  transform-origin: left center;
+  transform: rotate(25deg);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  z-index: 6;
+}
+
+/* الظرف */
+.envelope {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 340px;
+  height: 220px;
+  background: #f6e5df;
+  border: 2px solid #e2c7bb;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 10;
+  transition: all 0.5s ease;
+}
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #eac4b7 0%, #dfb6a8 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 50%);
+  transform-origin: top;
+  transition: transform 1s ease;
+}
+.open .flap { transform: rotateX(180deg); }
+
+/* الرسالة */
+.card {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0%;
+  height: 300px;
+  background: #ffffffbf;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  text-align: center;
+  padding: 20px;
+  color: #ac5675;
+  font-size: 1.3em;
+  opacity: 0;
+  overflow: hidden;
+  z-index: 20;
+  transition: all 0.5s ease;
+}
+.card.open { opacity: 1; width: 80%; transition: all 0.5s ease; }
+
+#firstLine { font-size: 1.5em; margin-bottom: 20px; }
+.message { opacity: 0; transition: opacity 1s ease; }
+.message.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<h1 id="mainTitle">Happy Birthday My Princess Leena </h1>
+
+<!-- الرموز -->
+<div class="symbols symbol1">❤️</div>
+<div class="symbols symbol2">🌸</div>
+<div class="symbols symbol3">🦋</div>
+<div class="symbols symbol4">🌸</div>
+<div class="symbols symbol5">❤️</div>
+<div class="symbols symbol6">🦋</div>
+
+<!-- الأسطوانة والذراع -->
+<div class="record"></div>
+<div class="arm"></div>
+
+<!-- الظرف -->
+<div class="envelope" id="envelope">
+  <div class="flap"></div>
+</div>
+
+<!-- الرسالة -->
+<div class="card" id="card">
+  <div id="firstLine">سنة سعيدة! 🎉</div>
+  <div class="message" id="message">
+    <p>هُنئت بكِ حياتي حبيبةً للأعوام والسنين يا لينا الروح </p>
+    <p>كل عام وأنتِ حبيبتي بذات الحب، بذات اللهفة التي سكنت فؤادي لحظة استقرارك به، كل عام وأنتِ كل الرفاق والأحبة يا وردتي وبستاني  </p>
+    <p>كل لحظة وأنتِ بخير لأنك لستِ يومًا في السنة </p>
+    <p>أنتِ عمرٌ بأكمله </p>
+    <p>أحبك أميرتي </p>
+  </div>
+</div>
+
+<audio id="music" src="piano.mp3" autoplay loop></audio>
+
+<script>
+const envelope = document.getElementById("envelope");
+const card = document.getElementById("card");
+const firstLine = document.getElementById("firstLine");
+const message = document.getElementById("message");
+const music = document.getElementById("music");
+
+// تشغيل الموسيقى تلقائيًا
+window.addEventListener("load", () => {
+  music.play().catch(() => {
+    window.addEventListener("click", () => music.play(), { once: true });
+  });
+});
+
+// فتح الظرف
+envelope.addEventListener("click", () => {
+  envelope.classList.toggle("open");
+  card.classList.add("open");
+  firstLine.style.opacity = 1;
+  message.classList.remove("show");
+
+  // بعد ثانيتين يظهر باقي الرسالة
+  setTimeout(() => {
+    message.classList.add("show");
+  }, 2000);
+});
+</script>
+
+</body>
+</html>
